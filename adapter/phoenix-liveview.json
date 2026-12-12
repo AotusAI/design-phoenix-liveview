@@ -1,0 +1,94 @@
+{
+  "id": "phoenix-liveview",
+  "name": "Phoenix LiveView",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "html-tailwind"
+  ],
+  "description": "Phoenix 1.7+ with LiveView and HEEx function components.",
+  "detect": {
+    "files": [
+      "mix.exs",
+      "lib/*_web/router.ex",
+      "lib/*_web/components/**/*.ex"
+    ],
+    "mix": [
+      "phoenix_live_view",
+      "phoenix"
+    ],
+    "weights": {
+      "file": 0.2,
+      "dep": 0.4
+    }
+  },
+  "devServer": {
+    "command": "mix phx.server",
+    "url": "http://localhost:4000",
+    "timeoutSec": 180
+  },
+  "mapping": [
+    {
+      "kind": "template-comments",
+      "marker": "heex"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "lib/*_web/components/**/*.ex",
+      "lib/*_web/live/**/*.{ex,heex}"
+    ],
+    "exclude": [],
+    "kind": "heex-component"
+  },
+  "styling": [
+    {
+      "glob": "*.heex",
+      "kind": "template-class"
+    },
+    {
+      "glob": "*.ex",
+      "kind": "template-class"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "assets/css/app.css"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "MIX_ENV=prod mix assets.deploy"
+    ],
+    "outputGlobs": [
+      "priv/static/assets/**/*.{js,css}"
+    ]
+  },
+  "promote": {
+    "routeFile": "lib/{kebab}_live.ex",
+    "indexFile": "lib/home_live.ex",
+    "componentFile": "lib/{kebab}_component.ex",
+    "assetDir": "priv/static/images/",
+    "assetUrl": "/images/",
+    "fontDir": "priv/static/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "assets/css/fonts.css",
+    "motion": "tailwind",
+    "rules": "Files go straight under lib/ (Elixir compiles every file there); name the modules in the app's web namespace (AcmeWeb.PricingLive, AcmeWeb.PriceCardComponent). Write a LiveView module with mount/3 and render/1 and add `live \"/{kebab}\", NameLive` to the router. Components are function components with attr declarations. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "deps/**",
+      "message": "Dependencies are never edited."
+    },
+    {
+      "glob": "_build/**",
+      "message": "Build output is generated."
+    }
+  ],
+  "editRulesFile": "skills/phoenix-liveview-design/SKILL.md"
+}

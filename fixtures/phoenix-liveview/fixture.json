@@ -1,0 +1,18 @@
+{
+  "adapter": "phoenix-liveview",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "title",
+          "expect": "lib/acme_web/live/home_live.ex:6"
+        },
+        {
+          "id": "btn",
+          "expect": "lib/acme_web/components/core_components.ex:6"
+        }
+      ]
+    }
+  ]
+}
